@@ -1,0 +1,12 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -336,7 +336,7 @@
+ 
+         self._completed_intervals += n_steps
+ 
+-        if self._completed_intervals > self.update_min_steps:
++        if self._completed_intervals >= self.update_min_steps:
+             self.make_step(self._completed_intervals)
+             self.render_progress()
+             self._completed_intervals = 0

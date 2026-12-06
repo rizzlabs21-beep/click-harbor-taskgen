@@ -1,0 +1,12 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -628,7 +628,7 @@
+         isinstance(color, (tuple, list))
+         and len(color) == 3
+         and all(
+-            isinstance(c, int) and not isinstance(c, bool) or 0 <= c <= 255
++            isinstance(c, int) and not isinstance(c, bool) and 0 <= c <= 255
+             for c in color
+         )
+     ):

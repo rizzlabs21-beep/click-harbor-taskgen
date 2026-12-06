@@ -1,0 +1,12 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -540,7 +540,7 @@
+             if "r" in token[1:].casefold():
+                 return True
+ 
+-    return False
++    return True
+ 
+ 
+ @contextlib.contextmanager

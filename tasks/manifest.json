@@ -1,0 +1,181 @@
+{
+  "generator": "click-harbor-taskgen",
+  "harbor_version": "0.25.0",
+  "upstream": {
+    "repo": "https://github.com/pallets/click.git",
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "tag": "8.5.1"
+  },
+  "seed": 0,
+  "requested": 10,
+  "candidates_total": 776,
+  "candidates_tried": 14,
+  "verdicts": {
+    "accepted": 10,
+    "too_broad": 4
+  },
+  "baseline_passing_tests": 2434,
+  "tasks": [
+    {
+      "task": "click-termui-impl-l543c11-constant",
+      "mutation": {
+        "file": "src/click/_termui_impl.py",
+        "line": 543,
+        "col": 11,
+        "end_col": 16,
+        "old": "False",
+        "new": "True",
+        "operator": "constant",
+        "function": "_less_uses_raw_mode",
+        "id": "termui_impl-L543c11-constant"
+      },
+      "fail_to_pass": 7,
+      "pass_to_pass": 2427
+    },
+    {
+      "task": "click-parser-l174c25-compare",
+      "mutation": {
+        "file": "src/click/parser.py",
+        "line": 174,
+        "col": 25,
+        "end_col": 27,
+        "old": "==",
+        "new": "!=",
+        "operator": "compare",
+        "function": "_Option.process",
+        "id": "parser-L174c25-compare"
+      },
+      "fail_to_pass": 7,
+      "pass_to_pass": 2427
+    },
+    {
+      "task": "click-termui-l631c59-boolop",
+      "mutation": {
+        "file": "src/click/termui.py",
+        "line": 631,
+        "col": 59,
+        "end_col": 62,
+        "old": "and",
+        "new": "or",
+        "operator": "boolop",
+        "function": "_interpret_color",
+        "id": "termui-L631c59-boolop"
+      },
+      "fail_to_pass": 10,
+      "pass_to_pass": 2424
+    },
+    {
+      "task": "click-core-l3728c27-constant",
+      "mutation": {
+        "file": "src/click/core.py",
+        "line": 3728,
+        "col": 27,
+        "end_col": 32,
+        "old": "False",
+        "new": "True",
+        "operator": "constant",
+        "function": "Argument.__init__",
+        "id": "core-L3728c27-constant"
+      },
+      "fail_to_pass": 25,
+      "pass_to_pass": 2409
+    },
+    {
+      "task": "click-utils-l583c57-boolop",
+      "mutation": {
+        "file": "src/click/utils.py",
+        "line": 583,
+        "col": 57,
+        "end_col": 59,
+        "old": "or",
+        "new": "and",
+        "operator": "boolop",
+        "function": "_detect_program_name",
+        "id": "utils-L583c57-boolop"
+      },
+      "fail_to_pass": 4,
+      "pass_to_pass": 2430
+    },
+    {
+      "task": "click-parser-l376c35-number",
+      "mutation": {
+        "file": "src/click/parser.py",
+        "line": 376,
+        "col": 35,
+        "end_col": 36,
+        "old": "0",
+        "new": "1",
+        "operator": "number",
+        "function": "_OptionParser._match_long_opt",
+        "id": "parser-L376c35-number"
+      },
+      "fail_to_pass": 3,
+      "pass_to_pass": 2431
+    },
+    {
+      "task": "click-core-l3167c33-negation",
+      "mutation": {
+        "file": "src/click/core.py",
+        "line": 3167,
+        "col": 33,
+        "end_col": 37,
+        "old": "not ",
+        "new": "",
+        "operator": "negation",
+        "function": "Option._resolve_lazy_default",
+        "id": "core-L3167c33-negation"
+      },
+      "fail_to_pass": 1,
+      "pass_to_pass": 2433
+    },
+    {
+      "task": "click-core-l3453c23-constant",
+      "mutation": {
+        "file": "src/click/core.py",
+        "line": 3453,
+        "col": 23,
+        "end_col": 28,
+        "old": "False",
+        "new": "True",
+        "operator": "constant",
+        "function": "Option.get_help_extra",
+        "id": "core-L3453c23-constant"
+      },
+      "fail_to_pass": 2,
+      "pass_to_pass": 2432
+    },
+    {
+      "task": "click-termui-impl-l339c37-compare",
+      "mutation": {
+        "file": "src/click/_termui_impl.py",
+        "line": 339,
+        "col": 37,
+        "end_col": 39,
+        "old": ">=",
+        "new": ">",
+        "operator": "compare",
+        "function": "ProgressBar.update",
+        "id": "termui_impl-L339c37-compare"
+      },
+      "fail_to_pass": 3,
+      "pass_to_pass": 2431
+    },
+    {
+      "task": "click-core-l1438c24-negation",
+      "mutation": {
+        "file": "src/click/core.py",
+        "line": 1438,
+        "col": 24,
+        "end_col": 28,
+        "old": "not ",
+        "new": "",
+        "operator": "negation",
+        "function": "Command.shell_complete",
+        "id": "core-L1438c24-negation"
+      },
+      "fail_to_pass": 5,
+      "pass_to_pass": 2429
+    }
+  ],
+  "seconds": 158.3
+}

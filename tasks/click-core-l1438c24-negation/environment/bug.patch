@@ -1,0 +1,12 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1435,7 +1435,7 @@
+                     not isinstance(param, Option)
+                     or param.hidden
+                     or (
+-                        not param.multiple
++                        param.multiple
+                         and ctx.get_parameter_source(param.name)
+                         is ParameterSource.COMMANDLINE
+                     )

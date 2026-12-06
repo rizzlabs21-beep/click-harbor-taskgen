@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    name: Unit + end-to-end tests, package verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv -p 3.12 .venv && uv pip install -r requirements.txt
+      - run: .venv/bin/python -m pytest -q
+      - run: .venv/bin/python -m pytest -q -m e2e
+      - name: Verify committed task packages (Harbor models, harbor lint, oracle scripts)
+        run: .venv/bin/python -m taskgen verify tasks
+
+  harbor-docker:
+    name: Harbor run in Docker (oracle = 1, nop = 0)
+    runs-on: ubuntu-latest
+    needs: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv -p 3.12 .venv && uv pip install -r requirements.txt
+      - name: Oracle agent solves every task
+        run: |
+          N=$(ls -d tasks/*/ | wc -l)
+          .venv/bin/harbor run -p tasks -a oracle -n 2 -y -o jobs --job-name oracle
+          .venv/bin/python scripts/check_harbor_run.py jobs/oracle 1 "$N"
+      - name: Doing nothing scores zero on every task
+        run: |
+          N=$(ls -d tasks/*/ | wc -l)
+          .venv/bin/harbor run -p tasks -a nop -n 2 -y -o jobs --job-name nop
+          .venv/bin/python scripts/check_harbor_run.py jobs/nop 0 "$N"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-jobs
+          path: jobs/

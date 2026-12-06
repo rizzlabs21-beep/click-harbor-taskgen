@@ -1,0 +1,12 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3450,7 +3450,7 @@
+         finally:
+             ctx.resilient_parsing = resilient
+ 
+-        show_default = False
++        show_default = True
+         show_default_is_str = False
+ 
+         if self.show_default is not None:

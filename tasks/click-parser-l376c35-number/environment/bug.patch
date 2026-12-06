@@ -1,0 +1,12 @@
+diff --git a/src/click/parser.py b/src/click/parser.py
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -373,7 +373,7 @@
+             # branch.  This means that the inserted value will be fully
+             # consumed.
+             if explicit_value is not None:
+-                state.rargs.insert(0, explicit_value)
++                state.rargs.insert(1, explicit_value)
+ 
+             value = self._get_value_from_state(opt, option, state)
+ 

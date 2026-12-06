@@ -1,0 +1,12 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3164,7 +3164,7 @@
+           this flag by default" shorthand). Boolean flags keep ``True`` as a literal.
+         """
+         if value is UNSET and self.is_flag:
+-            if self.multiple and self.required and not self.prompt:
++            if self.multiple and not self.required and not self.prompt:
+                 return ()
+             if self.is_bool_flag and not self.required:
+                 return False

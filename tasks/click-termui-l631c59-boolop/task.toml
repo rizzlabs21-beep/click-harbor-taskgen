@@ -1,0 +1,35 @@
+schema_version = "1.4"
+# The agent's edited library source is collected and graded in a separate verifier container.
+artifacts = ["/app/src"]
+
+[task]
+name = "click-taskgen/click-termui-l631c59-boolop"
+version = "1.0.0"
+description = "Fix a regression injected into pallets/click 8.5.1; 10 upstream test(s) fail."
+authors = []
+keywords = ["click", "python", "bug-fix", "regression"]
+
+[metadata]
+difficulty = "easy"
+difficulty_explanation = "Heuristic from how many upstream tests detect the bug (10 test(s) in 1 file(s)); fewer failing tests means less signal for locating it."
+category = "software_engineering"
+tags = ["click", "python", "debugging", "boolop"]
+upstream_repo = "https://github.com/pallets/click.git"
+baseline_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+baseline_tag = "8.5.1"
+generator = "click-harbor-taskgen"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096

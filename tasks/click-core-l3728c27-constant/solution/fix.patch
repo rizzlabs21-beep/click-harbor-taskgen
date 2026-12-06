@@ -1,0 +1,12 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3725,7 +3725,7 @@
+                 required = attrs.get("nargs", 1) > 0
+             # If the argument has a default value, it is not required.
+             else:
+-                required = True
++                required = False
+ 
+         if "multiple" in attrs:
+             raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")

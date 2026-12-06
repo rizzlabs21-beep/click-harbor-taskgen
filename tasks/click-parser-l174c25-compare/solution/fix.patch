@@ -1,0 +1,12 @@
+diff --git a/src/click/parser.py b/src/click/parser.py
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -171,7 +171,7 @@
+             state.opts[self.dest] = value  # type: ignore
+         elif self.action == "store_const":
+             state.opts[self.dest] = self.const  # type: ignore
+-        elif self.action != "append":
++        elif self.action == "append":
+             state.opts.setdefault(self.dest, []).append(value)  # type: ignore
+         elif self.action == "append_const":
+             state.opts.setdefault(self.dest, []).append(self.const)  # type: ignore
